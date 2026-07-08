@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第二个我</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- 启动动画 -->
+  <div class="splash" id="splash">
+    <div class="splash-logo">第二个我</div>
+    <div class="splash-sub">比你更了解你的另一个自己</div>
+  </div>
+
+  <!-- 主布局 -->
+  <div class="layout" id="layout">
+
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">第二个我</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-panel="chat">聊天</a>
+        <a href="#" class="nav-item" data-panel="profile">个人说明书</a>
+        <a href="#" class="nav-item" data-panel="friends">好友</a>
+        <a href="#" class="nav-item" data-panel="goals">规划</a>
+        <a href="#" class="nav-item" data-panel="growth">成长</a>
+        <a href="#" class="nav-item" data-panel="push">推送</a>
+        <a href="#" class="nav-item" data-panel="health">健康</a>
+      </nav>
+      <div class="sidebar-footer">阿啾的第二个我</div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+
+      <!-- 聊天面板 -->
+      <div class="panel active" id="panel-chat">
+        <div class="chat-container">
+          <div class="messages" id="messages">
+            <div class="message ai">
+              <div class="avatar">我</div>
+              <div class="bubble">嗨，我是你的第二个我。有什么想聊的，直接说就好。</div>
+            </div>
+          </div>
+          <div class="input-area">
+            <div class="input-wrap">
+              <input type="text" id="userInput" placeholder="说点什么...用 @ 切换场景" autocomplete="off">
+              <button id="sendBtn">发送</button>
+              <!-- @ 弹出选项 -->
+              <div class="at-dropdown" id="atDropdown" style="display:none;">
+                <div class="at-option" data-agent="饮食">饮食</div>
+                <div class="at-option" data-agent="社交">社交</div>
+                <div class="at-option" data-agent="心理">心理</div>
+              </div>
+            </div>
+            <div class="input-hint" id="agentHint"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 个人说明书面板 -->
+      <div class="panel" id="panel-profile">
+        <div class="panel-header">
+          <h2>个人说明书</h2>
+        </div>
+        <div class="panel-body" id="profileBody">加载中...</div>
+      </div>
+
+      <!-- 好友面板 -->
+      <div class="panel" id="panel-friends">
+        <div class="panel-header">
+          <h2>好友</h2>
+          <button class="btn-add" onclick="showAddFriend()">添加好友</button>
+        </div>
+        <div class="panel-body" id="friendsBody">加载中...</div>
+      </div>
+
+      <!-- 规划面板 -->
+      <div class="panel" id="panel-goals">
+        <div class="panel-header">
+          <h2>规划</h2>
+          <button class="btn-add" onclick="showAddGoal()">添加目标</button>
+        </div>
+        <div class="panel-body" id="goalsBody">加载中...</div>
+      </div>
+
+      <!-- 成长面板 -->
+      <div class="panel" id="panel-growth">
+        <div class="panel-header">
+          <h2>个人成长</h2>
+          <button class="btn-add" onclick="showAddGrowth()">记录变化</button>
+        </div>
+        <div class="panel-body" id="growthBody">加载中...</div>
+      </div>
+
+      <!-- 推送面板 -->
+      <div class="panel" id="panel-push">
+        <div class="panel-header">
+          <h2>内容推送</h2>
+          <button class="btn-add" id="generatePushBtn">生成推荐</button>
+        </div>
+        <div class="panel-body" id="pushBody">加载中...</div>
+      </div>
+
+      <!-- 健康面板 -->
+      <div class="panel" id="panel-health">
+        <div class="panel-header">
+          <h2>健康数据</h2>
+        </div>
+        <div class="panel-body">
+          <div class="placeholder">
+            <div class="placeholder-icon">()</div>
+            <p>实时数据采集功能正在开发中</p>
+            <p class="placeholder-sub">将接入运动手环等可穿戴设备，实时监控健康指标</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal" id="modalContent">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.db
+second_me.db
+.env
+.idea/
+project-plan-second-me/
+demo-plan/
+个人养护指南_创意展示.html
+src/
